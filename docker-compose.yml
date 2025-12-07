@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  webapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sample-webapp
+    ports:
+      - "5000:5000"
+    environment:
+      - ENVIRONMENT=development
+      - APP_VERSION=1.0.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    volumes:
+      - ./src:/app
+    networks:
+      - webapp-network
+
+  # Example: Add a Redis cache
+  redis:
+    image: redis:7-alpine
+    container_name: sample-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - webapp-network
+    restart: unless-stopped
+
+networks:
+  webapp-network:
+    driver: bridge
+
+volumes:
+  redis-data:

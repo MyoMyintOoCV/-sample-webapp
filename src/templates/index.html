@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sample WebApp</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .info-box {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .dev { background: #3498db; color: white; }
+        .prod { background: #2ecc71; color: white; }
+        .staging { background: #f39c12; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Sample Web Application</h1>
+        <p>Welcome to our sample Flask application deployed with Kubernetes and CI/CD</p>
+        
+        <div class="info-box">
+            <h3>Application Information</h3>
+            <p><strong>Hostname:</strong> {{ hostname }}</p>
+            <p><strong>Version:</strong> {{ version }}</p>
+            <p><strong>Environment:</strong> 
+                <span class="badge {{ environment }}">{{ environment }}</span>
+            </p>
+        </div>
+        
+        <div class="info-box">
+            <h3>Endpoints</h3>
+            <ul>
+                <li><a href="/health">/health</a> - Health check endpoint</li>
+                <li><a href="/version">/version</a> - Version information</li>
+            </ul>
+        </div>
+        
+        <div class="info-box">
+            <h3>CI/CD Pipeline</h3>
+            <p>This application is deployed using:</p>
+            <ul>
+                <li>Jenkins Multi-branch Pipeline</li>
+                <li>Docker Containerization</li>
+                <li>Kubernetes Deployment</li>
+                <li>GitHub Repository</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

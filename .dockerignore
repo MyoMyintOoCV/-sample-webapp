@@ -1,0 +1,15 @@
+.git
+.gitignore
+README.md
+**/*.pyc
+**/__pycache__
+venv/
+env/
+.vscode/
+.idea/
+*.log
+Dockerfile
+docker-compose.yml
+Jenkinsfile
+manifests/
+k8s/
